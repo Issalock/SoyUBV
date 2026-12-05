@@ -896,10 +896,12 @@
 <div id="toast" class="toast"></div>
 
 <dialog id="photoLightbox" class="photo-lightbox" aria-label="Vista ampliada de fotografía">
-    <button type="button" class="photo-lightbox-close" aria-label="Cerrar fotografía" onclick="closePhotoLightbox()">
-        <i class="fas fa-xmark"></i>
-    </button>
-    <img id="photoLightboxImage" src="" alt="">
+    <div class="photo-lightbox-frame">
+        <button type="button" class="photo-lightbox-close" aria-label="Cerrar fotografía" onclick="closePhotoLightbox()">
+            <i class="fas fa-xmark"></i>
+        </button>
+        <img id="photoLightboxImage" src="" alt="">
+    </div>
 </dialog>
 
 <script>
