@@ -895,6 +895,13 @@
 <!-- TOAST NOTIFICATION -->
 <div id="toast" class="toast"></div>
 
+<dialog id="photoLightbox" class="photo-lightbox" aria-label="Vista ampliada de fotografía">
+    <button type="button" class="photo-lightbox-close" aria-label="Cerrar fotografía" onclick="closePhotoLightbox()">
+        <i class="fas fa-xmark"></i>
+    </button>
+    <img id="photoLightboxImage" src="" alt="">
+</dialog>
+
 <script>
 // ── Navegación entre páginas ──
 function showMoment(momentNumber) {
@@ -1170,27 +1177,54 @@ function addPhotoCard(foto) {
     item.className = 'material-item photo-item';
     if (foto.id) item.dataset.photoId = foto.id;
 
-    const preview = document.createElement('div');
-    preview.className = 'material-preview photo-preview';
+    const preview = document.createElement('button');
+    preview.type = 'button';
+    preview.className = 'photo-preview-button';
+    preview.setAttribute('aria-label', 'Ampliar fotografía');
     const image = document.createElement('img');
     image.src = foto.src;
-    image.alt = foto.name;
+    image.alt = '';
     image.loading = 'lazy';
     preview.appendChild(image);
+    preview.addEventListener('click', () => openPhotoLightbox(foto.src));
 
-    const info = document.createElement('div');
-    info.className = 'material-info';
-    const title = document.createElement('h4');
-    title.textContent = foto.name;
-    const description = document.createElement('p');
-    description.textContent = foto.type;
-    const date = document.createElement('span');
-    date.className = 'material-date';
-    date.textContent = foto.date;
-    info.append(title, description, date);
-
-    item.append(preview, info);
+    item.appendChild(preview);
     fotosGrid.appendChild(item);
+}
+
+function openPhotoLightbox(src) {
+    const lightbox = document.getElementById('photoLightbox');
+    const image = document.getElementById('photoLightboxImage');
+    if (!lightbox || !image) return;
+
+    image.src = src;
+    image.alt = 'Fotografía ampliada';
+    if (typeof lightbox.showModal === 'function') {
+        lightbox.showModal();
+    } else {
+        lightbox.setAttribute('open', '');
+    }
+}
+
+function closePhotoLightbox() {
+    const lightbox = document.getElementById('photoLightbox');
+    if (!lightbox) return;
+    if (typeof lightbox.close === 'function') {
+        lightbox.close();
+    } else {
+        lightbox.removeAttribute('open');
+    }
+}
+
+const photoLightbox = document.getElementById('photoLightbox');
+if (photoLightbox) {
+    photoLightbox.addEventListener('click', event => {
+        if (event.target === photoLightbox) closePhotoLightbox();
+    });
+    photoLightbox.addEventListener('cancel', event => {
+        event.preventDefault();
+        closePhotoLightbox();
+    });
 }
 
 function loadVideos() {
