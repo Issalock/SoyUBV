@@ -1386,6 +1386,7 @@ footer {
     margin-bottom: .5rem;
 }
 .pub-content h4 { color: var(--blue-dark); margin-bottom: .5rem; }
+.pub-content .pub-subtitle { color: var(--blue-dark); font-size: .95rem; margin: .9rem 0 .35rem; }
 .pub-content p { color: var(--text-mid); font-size: .9rem; line-height: 1.6; margin-bottom: .8rem; }
 .pub-meta {
     display: flex;
