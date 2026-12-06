@@ -7,7 +7,7 @@
     <link rel="icon" type="image/x-icon" href="ubv.ico">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=gallery-pagination-1">
+    <link rel="stylesheet" href="style.css?v=gallery-no-materials-videos-1">
 </head>
 <body>
 
@@ -435,15 +435,12 @@
             <div class="section-header">
                 <span class="section-tag"><i class="fas fa-folder-open"></i> MATERIALES</span>
                 <h2>Documentación del proceso</h2>
-                <p class="section-desc">Registro fotográfico y audiovisual del trabajo comunitario.</p>
+                <p class="section-desc">Registro fotográfico y documental del trabajo comunitario.</p>
             </div>
 
             <div class="materials-tabs">
                 <button class="material-tab active-tab" data-category="fotos" onclick="showMaterials('fotos')">
                     <i class="fas fa-camera"></i> Fotografías
-                </button>
-                <button class="material-tab" data-category="videos" onclick="showMaterials('videos')">
-                    <i class="fas fa-video"></i> Videos
                 </button>
                 <button class="material-tab" data-category="documentos" onclick="showMaterials('documentos')">
                     <i class="fas fa-file-alt"></i> Documentos
@@ -459,21 +456,6 @@
                     <div class="materials-grid photo-gallery-grid" id="fotosGrid">
                     </div>
                     <nav class="photo-pagination" id="photoPagination" aria-label="Paginación de fotografías" hidden></nav>
-                </div>
-
-                <!-- VIDEOS -->
-                <div id="materials-videos" class="materials-section">
-                    <div class="materials-grid" id="videosGrid">
-                        <!-- Se llenarán dinámicamente -->
-                    </div>
-                    <div class="upload-area">
-                        <div class="upload-box">
-                            <i class="fas fa-video"></i>
-                            <h4>Agregar videos</h4>
-                            <p>Sube videos del proceso, entrevistas o actividades realizadas</p>
-                            <button class="btn-upload">Seleccionar videos</button>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- DOCUMENTOS -->
@@ -1111,7 +1093,6 @@ function showMaterials(category) {
     
     // Cargar contenido específico
     if (category === 'fotos') loadPhotos();
-    if (category === 'videos') loadVideos();
 }
 
 function loadPhotos() {
@@ -1260,43 +1241,8 @@ if (photoLightbox) {
     });
 }
 
-function loadVideos() {
-    const videosGrid = document.getElementById('videosGrid');
-    if (!videosGrid || videosGrid.children.length > 0) return;
-    
-    const videos = [
-        { name: "Presentación del proyecto", duration: "3:45", type: "Introducción" },
-        { name: "Entrevista líder comunitario", duration: "8:20", type: "Testimonio" },
-        { name: "Taller en acción", duration: "12:15", type: "Actividad" },
-        { name: "Reflexiones del equipo", duration: "5:30", type: "Evaluación" }
-    ];
-    
-    videos.forEach(video => {
-        const item = document.createElement('div');
-        item.className = 'material-item video-item';
-        item.innerHTML = `
-            <div class="material-preview video-preview">
-                <i class="fas fa-play"></i>
-                <span class="video-duration">${video.duration}</span>
-            </div>
-            <div class="material-info">
-                <h4>${video.name}</h4>
-                <p>${video.type}</p>
-            </div>
-            <button class="material-action" onclick="playVideo('${video.name}')">
-                <i class="fas fa-play"></i>
-            </button>
-        `;
-        videosGrid.appendChild(item);
-    });
-}
-
 function viewPhoto(name) {
     showToast(`Visualizando: ${name}`);
-}
-
-function playVideo(name) {
-    showToast(`Reproduciendo: ${name}`);
 }
 
 // ── FAQ toggle ──
