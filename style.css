@@ -1396,33 +1396,6 @@ footer {
 }
 .pub-meta span { display: flex; align-items: center; gap: .3rem; }
 
-/* Upload areas */
-.upload-area { margin-top: 2rem; }
-.upload-box {
-    border: 2px dashed #c0d9ec;
-    border-radius: var(--radius-lg);
-    padding: 3rem 2rem;
-    text-align: center;
-    background: #fafcff;
-    transition: var(--transition);
-    cursor: pointer;
-}
-.upload-box:hover { border-color: var(--blue-mid); background: var(--blue-pale); }
-.upload-box i { font-size: 3rem; color: var(--blue-mid); margin-bottom: 1rem; display: block; }
-.upload-box h4 { color: var(--blue-dark); margin-bottom: .5rem; }
-.upload-box p { color: var(--text-soft); margin-bottom: 1.5rem; }
-.btn-upload {
-    background: linear-gradient(95deg, var(--blue-dark), var(--blue-mid));
-    color: white;
-    border: none;
-    padding: .7rem 1.5rem;
-    border-radius: 30px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: var(--transition);
-}
-.btn-upload:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(28,109,158,.3); }
-
 /* Criterios de evaluación del proyecto */
 .evaluation-section { padding: 5rem 0; background: #f4f9fe; }
 .evaluation-grid {
