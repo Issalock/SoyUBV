@@ -1002,6 +1002,51 @@ footer {
 }
 .moment-conclusion strong { color: var(--blue-dark); }
 
+.justice-reflection {
+    margin-top: 1.5rem;
+    padding: 1.4rem 1.6rem;
+    border-left: 4px solid var(--blue-mid);
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(135deg, #f4f9fe, #fff);
+}
+.justice-reflection h4 {
+    margin-bottom: .7rem;
+    color: var(--blue-dark);
+    font-size: .9rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.justice-reflection h4 i {
+    margin-right: .4rem;
+    color: var(--blue-mid);
+}
+.justice-reflection blockquote {
+    margin: 0;
+    color: var(--text-mid);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.55;
+}
+.justice-reflection blockquote footer {
+    display: flex;
+    flex-direction: column;
+    margin-top: .9rem;
+    font-family: 'Inter', sans-serif;
+    font-size: .86rem;
+    font-style: normal;
+}
+.justice-reflection cite {
+    color: var(--blue-dark);
+    font-style: normal;
+    font-weight: 700;
+}
+.justice-reflection blockquote footer span {
+    margin-top: .15rem;
+    color: var(--text-soft);
+    font-size: .8rem;
+}
+
 .moment-button:focus-visible {
     outline: 3px solid #ffb366;
     outline-offset: 3px;
