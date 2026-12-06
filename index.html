@@ -7,7 +7,7 @@
     <link rel="icon" type="image/x-icon" href="ubv.ico">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=gallery-grid-3">
+    <link rel="stylesheet" href="style.css?v=gallery-pagination-1">
 </head>
 <body>
 
@@ -435,7 +435,7 @@
             <div class="section-header">
                 <span class="section-tag"><i class="fas fa-folder-open"></i> MATERIALES</span>
                 <h2>Documentación del proceso</h2>
-                <p class="section-desc">Fotografías organizadas por encuestas, presentaciones, compartir comunitario y recorrido por el sector.</p>
+                <p class="section-desc">Registro fotográfico y audiovisual del trabajo comunitario.</p>
             </div>
 
             <div class="materials-tabs">
@@ -456,18 +456,9 @@
             <div class="materials-content">
                 <!-- FOTOGRAFÍAS -->
                 <div id="materials-fotos" class="materials-section active-materials">
-                    <div class="materials-grid photo-gallery-groups" id="fotosGrid">
+                    <div class="materials-grid photo-gallery-grid" id="fotosGrid">
                     </div>
-                    <div class="upload-area">
-                        <label class="upload-box photo-upload-box" for="photoFiles">
-                            <i class="fas fa-cloud-upload-alt"></i>
-                            <h4>Agregar fotografías</h4>
-                            <p>Selecciona varias imágenes para guardarlas en este navegador y agregarlas a la galería.</p>
-                            <span class="btn-upload">Seleccionar imágenes</span>
-                            <input class="photo-file-input" id="photoFiles" type="file" accept="image/*" multiple onchange="addPhotos(event)">
-                        </label>
-                        <p class="photo-upload-note">Las imágenes guardadas estarán disponibles al volver a abrir esta página en este navegador.</p>
-                    </div>
+                    <nav class="photo-pagination" id="photoPagination" aria-label="Paginación de fotografías" hidden></nav>
                 </div>
 
                 <!-- VIDEOS -->
@@ -1026,74 +1017,54 @@ const PHOTO_DATABASE_NAME = 'soyubv-materiales';
 const PHOTO_STORE_NAME = 'fotografias';
 let photoDatabasePromise;
 let photosLoadPromise;
+let photoCards = [];
+let currentPhotoPage = 1;
 
 const PHOTO_WORK_PATH = 'fotos%20demografia/Multimedia%20para%20la%20WEB/Trabajo%20de%20Campo/';
 const PHOTO_READY_PATH = 'fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/';
-const PHOTO_GALLERY_GROUPS = [
-    {
-        id: 'territorio',
-        title: 'Calles, casas y territorio',
-        photos: [
-            'Mapa Demografia.jpeg',
-            '1776176786810.png',
-            '1776178344635.png',
-            '20260411_143237.jpg',
-            '20260411_143410.jpg',
-            '20260411_144343.jpg',
-            'Image_an08xqan08xqan08.jpg',
-            'Image_b0ul8jb0ul8jb0ul.jpg',
-            'WhatsApp Image 2026-05-30 at 10.49.58 (1).jpeg'
-        ]
-    },
-    {
-        id: 'encuestas',
-        title: 'Encuestas y trabajo de campo',
-        photos: [
-            'Gemini_Generated_Image_4p36484p36484p36.jpg',
-            '20260411_150630.jpg',
-            'WhatsApp Image 2026-05-30 at 10.49.59 (1).jpeg',
-            'WhatsApp Image 2026-05-30 at 10.50.35.jpeg',
-            'WhatsApp Image 2026-05-30 at 10.50.36 (1).jpeg',
-            'WhatsApp Image 2026-05-30 at 10.51.03 (1).jpeg',
-            'WhatsApp Image 2026-05-30 at 11.01.09.jpeg'
-        ]
-    },
-    {
-        id: 'presentaciones',
-        title: 'Presentaciones del proyecto',
-        photos: [
-            '1er momento.jpg',
-            'IMG-20260418-WA0046.jpg',
-            'mage_1394nu1394nu1394.jpg',
-            'WhatsApp Image 2026-04-18 at 14.29.57.jpeg',
-            'WhatsApp Image 2026-04-18 at 16.46.42.jpeg',
-            'WhatsApp Image 2026-04-18 at 21.08.55.jpeg',
-            'encuentro comunidad.jpeg'
-        ]
-    },
-    {
-        id: 'compartir',
-        title: 'Compartir con la comunidad',
-        photos: [
-            'WhatsApp Image 2026-04-18 at 16.45.43.jpeg',
-            'WhatsApp Image 2026-04-18 at 16.45.48.jpeg',
-            'WhatsApp Image 2026-04-18 at 16.45.55.jpeg',
-            'WhatsApp Image 2026-04-18 at 16.46.05.jpeg',
-            'WhatsApp Image 2026-04-18 at 16.46.25.jpeg',
-            'WhatsApp Image 2026-04-18 at 21.08.59.jpeg',
-            'Trabajo de Campo.jpeg'
-        ]
-    }
+const PHOTO_GALLERY_FILES = [
+    'Mapa Demografia.jpeg',
+    '1776176786810.png',
+    '1776178344635.png',
+    '20260411_143237.jpg',
+    '20260411_143410.jpg',
+    '20260411_144343.jpg',
+    'Image_an08xqan08xqan08.jpg',
+    'Image_b0ul8jb0ul8jb0ul.jpg',
+    'WhatsApp Image 2026-05-30 at 10.49.58 (1).jpeg',
+    'Gemini_Generated_Image_4p36484p36484p36.jpg',
+    '20260411_150630.jpg',
+    'WhatsApp Image 2026-05-30 at 10.49.59 (1).jpeg',
+    'WhatsApp Image 2026-05-30 at 10.50.35.jpeg',
+    'WhatsApp Image 2026-05-30 at 10.50.36 (1).jpeg',
+    'WhatsApp Image 2026-05-30 at 10.51.03 (1).jpeg',
+    'WhatsApp Image 2026-05-30 at 11.01.09.jpeg',
+    '1er momento.jpg',
+    'IMG-20260418-WA0046.jpg',
+    'mage_1394nu1394nu1394.jpg',
+    'WhatsApp Image 2026-04-18 at 14.29.57.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.46.42.jpeg',
+    'WhatsApp Image 2026-04-18 at 21.08.55.jpeg',
+    'encuentro comunidad.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.45.43.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.45.48.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.45.55.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.46.05.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.46.25.jpeg',
+    'WhatsApp Image 2026-04-18 at 21.08.59.jpeg',
+    'Trabajo de Campo.jpeg'
 ];
+const PHOTO_READY_NAMES = new Set([
+    'Mapa Demografia.jpeg',
+    'encuentro comunidad.jpeg',
+    'Trabajo de Campo.jpeg'
+]);
 const HIDDEN_PHOTO_NAMES = new Set(['ec596483b828435f9db707dcc8737355.jpg']);
-const photoGroupByName = new Map();
-PHOTO_GALLERY_GROUPS.forEach(group => {
-    group.photos.forEach(name => photoGroupByName.set(name.toLowerCase(), group.id));
-});
+const PHOTOS_PER_PAGE = 12;
 
 function openPhotoDatabase() {
     if (!window.indexedDB) {
-        return Promise.reject(new Error('Este navegador no permite guardar imágenes localmente.'));
+        return Promise.reject(new Error('Este navegador no permite leer imágenes guardadas.'));
     }
     if (photoDatabasePromise) return photoDatabasePromise;
 
@@ -1129,25 +1100,6 @@ function getSavedPhotos() {
     }));
 }
 
-function savePhotos(files) {
-    return openPhotoDatabase().then(database => new Promise((resolve, reject) => {
-        const transaction = database.transaction(PHOTO_STORE_NAME, 'readwrite');
-        const store = transaction.objectStore(PHOTO_STORE_NAME);
-        const savedAt = new Date().toLocaleDateString('es-VE');
-        const photos = files.map(file => ({
-            name: file.name,
-            type: 'Fotografía',
-            date: `Guardada el ${savedAt}`,
-            blob: file
-        }));
-
-        photos.forEach(photo => store.add(photo));
-        transaction.oncomplete = () => resolve(photos);
-        transaction.onabort = () => reject(transaction.error || new Error('No se pudieron guardar las imágenes.'));
-        transaction.onerror = () => reject(transaction.error || new Error('No se pudieron guardar las imágenes.'));
-    }));
-}
-
 function showMaterials(category) {
     // Actualizar tabs
     document.querySelectorAll('.material-tab').forEach(tab => tab.classList.remove('active-tab'));
@@ -1166,101 +1118,36 @@ function loadPhotos() {
     const fotosGrid = document.getElementById('fotosGrid');
     if (!fotosGrid || photosLoadPromise) return photosLoadPromise;
 
-    fotosGrid.replaceChildren();
-    const groupGrids = new Map();
-    PHOTO_GALLERY_GROUPS.forEach(group => {
-        const section = document.createElement('section');
-        section.className = 'photo-gallery-group';
-        const heading = document.createElement('h3');
-        heading.textContent = group.title;
-        const groupGrid = document.createElement('div');
-        groupGrid.className = 'photo-group-grid';
-        groupGrid.dataset.photoGroup = group.id;
-        groupGrid.setAttribute('aria-label', group.title);
-        section.append(heading, groupGrid);
-        fotosGrid.appendChild(section);
-        groupGrids.set(group.id, groupGrid);
-
-        group.photos.forEach(name => {
-            const isReadyPhoto = name === 'Mapa Demografia.jpeg'
-                || name === 'encuentro comunidad.jpeg'
-                || name === 'Trabajo de Campo.jpeg';
-            const path = isReadyPhoto ? PHOTO_READY_PATH : PHOTO_WORK_PATH;
-            addPhotoCard({
-                name,
-                src: path + encodeURIComponent(name)
-            }, groupGrid);
-        });
-    });
+    photoCards = PHOTO_GALLERY_FILES
+        .filter(name => !HIDDEN_PHOTO_NAMES.has(name.toLowerCase()))
+        .map(name => addPhotoCard({
+            name,
+            src: (PHOTO_READY_NAMES.has(name) ? PHOTO_READY_PATH : PHOTO_WORK_PATH) + encodeURIComponent(name)
+        }));
+    currentPhotoPage = 1;
+    renderPhotoPage();
+    const listedNames = new Set(photoCards.map(card => card.dataset.photoName));
 
     photosLoadPromise = getSavedPhotos().then(savedPhotos => {
         savedPhotos.forEach(foto => {
             const name = foto.name || '';
-            if (HIDDEN_PHOTO_NAMES.has(name.toLowerCase())) return;
-            const groupId = photoGroupByName.get(name.toLowerCase()) || 'encuestas';
-            const groupGrid = groupGrids.get(groupId);
-            const alreadyListed = Array.from(groupGrid.children)
-                .some(item => item.dataset.photoName === name.toLowerCase());
-            if (!alreadyListed) {
-                addPhotoCard({
-                    name,
-                    src: URL.createObjectURL(foto.blob)
-                }, groupGrid);
-            }
+            const normalizedName = name.toLowerCase();
+            if (!name || HIDDEN_PHOTO_NAMES.has(normalizedName) || listedNames.has(normalizedName)) return;
+            photoCards.push(addPhotoCard({
+                name,
+                src: URL.createObjectURL(foto.blob)
+            }));
+            listedNames.add(normalizedName);
         });
+        renderPhotoPage();
     }).catch(error => {
         console.error('Error al cargar las fotografías guardadas:', error);
         showToast('No se pudieron cargar las fotografías guardadas.');
-        photosLoadPromise = null;
     });
     return photosLoadPromise;
 }
 
-async function addPhotos(event) {
-    const input = event.currentTarget;
-    const files = Array.from(input.files || []);
-    const imageFiles = files.filter(file => file.type.startsWith('image/'));
-    const rejectedCount = files.length - imageFiles.length;
-    let savedCount = 0;
-    let saveFailed = false;
-    input.value = '';
-
-    if (imageFiles.length > 0) {
-        try {
-            await loadPhotos();
-            const savedPhotos = await savePhotos(imageFiles);
-            savedCount = savedPhotos.length;
-            savedPhotos.forEach(foto => {
-                if (HIDDEN_PHOTO_NAMES.has(foto.name.toLowerCase())) return;
-                const groupId = photoGroupByName.get(foto.name.toLowerCase()) || 'encuestas';
-                const groupGrid = document.querySelector(`[data-photo-group="${groupId}"]`);
-                addPhotoCard({
-                    name: foto.name,
-                    src: URL.createObjectURL(foto.blob)
-                }, groupGrid);
-            });
-        } catch (error) {
-            console.error('Error al guardar las fotografías:', error);
-            saveFailed = true;
-        }
-    }
-
-    if (saveFailed && rejectedCount > 0) {
-        showToast('No se pudieron guardar las imágenes y se omitieron archivos que no son imágenes.');
-    } else if (saveFailed) {
-        showToast('No se pudieron guardar las imágenes en este navegador.');
-    } else if (rejectedCount > 0) {
-        showToast(savedCount > 0
-            ? `Se guardaron ${savedCount} imágenes. Se omitieron archivos que no son imágenes.`
-            : 'Se omitieron archivos que no son imágenes.');
-    } else if (savedCount > 0) {
-        showToast(`${savedCount} ${savedCount === 1 ? 'imagen guardada' : 'imágenes guardadas'} en este navegador.`);
-    }
-}
-
-function addPhotoCard(foto, groupGrid) {
-    if (!groupGrid) return;
-
+function addPhotoCard(foto) {
     const item = document.createElement('div');
     item.className = 'material-item photo-item';
     item.dataset.photoName = foto.name.toLowerCase();
@@ -1277,7 +1164,65 @@ function addPhotoCard(foto, groupGrid) {
     preview.addEventListener('click', () => openPhotoLightbox(foto.src));
 
     item.appendChild(preview);
-    groupGrid.appendChild(item);
+    return item;
+}
+
+function renderPhotoPage() {
+    const fotosGrid = document.getElementById('fotosGrid');
+    const pagination = document.getElementById('photoPagination');
+    if (!fotosGrid || !pagination) return;
+
+    const pageCount = Math.max(1, Math.ceil(photoCards.length / PHOTOS_PER_PAGE));
+    currentPhotoPage = Math.min(Math.max(currentPhotoPage, 1), pageCount);
+    const firstPhotoIndex = (currentPhotoPage - 1) * PHOTOS_PER_PAGE;
+    fotosGrid.replaceChildren(...photoCards.slice(firstPhotoIndex, firstPhotoIndex + PHOTOS_PER_PAGE));
+
+    pagination.replaceChildren();
+    pagination.hidden = pageCount <= 1;
+    if (pagination.hidden) return;
+
+    const previousButton = document.createElement('button');
+    previousButton.type = 'button';
+    previousButton.className = 'photo-page-button';
+    previousButton.textContent = 'Anterior';
+    previousButton.setAttribute('aria-label', 'Página anterior');
+    previousButton.disabled = currentPhotoPage === 1;
+    previousButton.addEventListener('click', () => changePhotoPage(currentPhotoPage - 1));
+    pagination.appendChild(previousButton);
+
+    for (let page = 1; page <= pageCount; page += 1) {
+        const pageButton = document.createElement('button');
+        pageButton.type = 'button';
+        pageButton.className = 'photo-page-button';
+        pageButton.dataset.photoPage = String(page);
+        pageButton.textContent = String(page);
+        pageButton.setAttribute('aria-label', `Página ${page}`);
+        if (page === currentPhotoPage) pageButton.setAttribute('aria-current', 'page');
+        pageButton.addEventListener('click', () => changePhotoPage(page));
+        pagination.appendChild(pageButton);
+    }
+
+    const pageStatus = document.createElement('span');
+    pageStatus.className = 'photo-page-status';
+    pageStatus.setAttribute('aria-live', 'polite');
+    pageStatus.textContent = `Página ${currentPhotoPage} de ${pageCount}`;
+    pagination.appendChild(pageStatus);
+
+    const nextButton = document.createElement('button');
+    nextButton.type = 'button';
+    nextButton.className = 'photo-page-button';
+    nextButton.textContent = 'Siguiente';
+    nextButton.setAttribute('aria-label', 'Página siguiente');
+    nextButton.disabled = currentPhotoPage === pageCount;
+    nextButton.addEventListener('click', () => changePhotoPage(currentPhotoPage + 1));
+    pagination.appendChild(nextButton);
+}
+
+function changePhotoPage(page) {
+    currentPhotoPage = page;
+    renderPhotoPage();
+    const activePageButton = document.querySelector(`[data-photo-page="${currentPhotoPage}"]`);
+    if (activePageButton) activePageButton.focus();
 }
 
 function openPhotoLightbox(src) {
