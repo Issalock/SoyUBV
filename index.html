@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VENCEDORES DE LAS LUCES · UBV</title>
     <script>
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
         (() => {
             const root = document.documentElement;
             const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
@@ -42,10 +44,10 @@
             <i class="fas fa-bars"></i>
         </button>
         <ul class="nav-links" id="navLinks">
-            <li><a href="#" onclick="showPage('inicio')" data-page="inicio" class="nav-link active-link"><i class="fas fa-home"></i> Inicio</a></li>
-            <li><a href="#" onclick="showPage('comunidad')" data-page="comunidad" class="nav-link"><i class="fas fa-people-group"></i> Comunidad</a></li>
-            <li><a href="#" onclick="showPage('proyecto')" data-page="proyecto" class="nav-link"><i class="fas fa-road"></i> El Proyecto</a></li>
-            <li><a href="#" onclick="showPage('agradecimiento')" data-page="agradecimiento" class="nav-link"><i class="fas fa-heart"></i> Agradecimiento UBV</a></li>
+            <li><a href="#" onclick="return showPage('inicio')" data-page="inicio" class="nav-link active-link"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="#" onclick="return showPage('comunidad')" data-page="comunidad" class="nav-link"><i class="fas fa-people-group"></i> Comunidad</a></li>
+            <li><a href="#" onclick="return showPage('proyecto')" data-page="proyecto" class="nav-link"><i class="fas fa-road"></i> El Proyecto</a></li>
+            <li><a href="#" onclick="return showPage('agradecimiento')" data-page="agradecimiento" class="nav-link"><i class="fas fa-heart"></i> Agradecimiento UBV</a></li>
         </ul>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema oscuro" aria-pressed="false" title="Cambiar a tema oscuro">
             <i class="fas fa-moon" aria-hidden="true"></i>
@@ -809,10 +811,10 @@
         </div>
         <p class="footer-copy"><i class="far fa-copyright"></i> 2026 · Universidad Bolivariana de Venezuela · Sección 4201-N · Período académico 2026-II — Proyecto Comunitario VENCEDORES DE LAS LUCES, ubicado en la calle Las Luces del Cementerio</p>
         <div class="footer-nav">
-            <a href="#" onclick="showPage('inicio')">Inicio</a>
-            <a href="#" onclick="showPage('comunidad')">Comunidad</a>
-            <a href="#" onclick="showPage('proyecto')">El Proyecto</a>
-            <a href="#" onclick="showPage('agradecimiento')">Agradecimiento</a>
+            <a href="#" onclick="return showPage('inicio')">Inicio</a>
+            <a href="#" onclick="return showPage('comunidad')">Comunidad</a>
+            <a href="#" onclick="return showPage('proyecto')">El Proyecto</a>
+            <a href="#" onclick="return showPage('agradecimiento')">Agradecimiento</a>
         </div>
     </div>
 </footer>
@@ -853,7 +855,7 @@ function showPage(pageId) {
     const target = document.getElementById('page-' + pageId);
     if (target) {
         target.classList.add('active-page');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'instant' });
     }
     if (pageId === 'proyecto') loadPhotos();
 
