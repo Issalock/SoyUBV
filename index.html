@@ -7,7 +7,7 @@
     <link rel="icon" type="image/x-icon" href="ubv.ico">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=gallery-no-materials-videos-1">
+    <link rel="stylesheet" href="style.css?v=home-gallery-five-cards-1">
 </head>
 <body>
 
@@ -151,7 +151,7 @@
             <div class="section-header">
                 <span class="section-tag"><i class="fas fa-camera"></i> GALERÍA</span>
                 <h2>Momentos del Proyecto</h2>
-                <p class="section-desc">Fotografías y videos que capturan el trabajo, la dedicación y el encuentro entre la UBV y la comunidad.</p>
+                <p class="section-desc">Fotografías que capturan el trabajo, la dedicación y el encuentro entre la UBV y la comunidad.</p>
             </div>
             <div class="gallery-grid" id="galleryGrid"></div>
         </div>
@@ -931,12 +931,6 @@ const galleryItems = [
         type: "image",
         src: "fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/Trabajo%20de%20Campo.jpeg"
     },
-    {
-        title: "Reunión comunitaria",
-        type: "video",
-        src: "fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/Vid-18042026.mp4",
-        poster: "fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/equipo%20UBV.jpeg"
-    },
     { title: "Talleres", icon: "fas fa-chalkboard-user" },
     {
         title: "Socialización del proyecto",
@@ -963,16 +957,7 @@ if (grid) {
         const media = document.createElement('div');
         media.className = 'gallery-img';
 
-        if (item.type === 'video') {
-            const video = document.createElement('video');
-            video.src = item.src;
-            video.poster = item.poster;
-            video.controls = true;
-            video.playsInline = true;
-            video.preload = 'metadata';
-            video.setAttribute('aria-label', item.title);
-            media.appendChild(video);
-        } else if (item.type === 'image') {
+        if (item.type === 'image') {
             const image = document.createElement('img');
             image.src = item.src;
             image.alt = item.title;
@@ -987,7 +972,7 @@ if (grid) {
         const caption = document.createElement('div');
         caption.className = 'gallery-caption';
         const captionIcon = document.createElement('i');
-        captionIcon.className = item.type === 'video' ? 'fas fa-video' : 'fas fa-image';
+        captionIcon.className = 'fas fa-image';
         caption.append(captionIcon, document.createTextNode(` ${item.title}`));
         card.append(media, caption);
         grid.appendChild(card);
