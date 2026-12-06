@@ -1765,12 +1765,8 @@ footer {
 }
 
 .constitution { background: linear-gradient(135deg, #d4af37, #ffd700); }
-.civil { background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid)); }
-.penal { background: linear-gradient(135deg, #8b0000, #dc143c); }
-.procedure { background: linear-gradient(135deg, #4b0082, #8a2be2); }
 .women { background: linear-gradient(135deg, #ff1493, #ff69b4); }
 .peace { background: linear-gradient(135deg, #228b22, #32cd32); }
-.property { background: linear-gradient(135deg, #cd853f, #daa520); }
 
 .law-info {
     flex: 1;
