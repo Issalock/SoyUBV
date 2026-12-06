@@ -393,6 +393,14 @@ h3 { font-size: 1.3rem; }
     padding: 2.5rem;
     backdrop-filter: blur(8px);
 }
+.legacy-quote-label {
+    display: block;
+    margin-bottom: .75rem;
+    color: #a8d8f0;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
 .legacy-quote i { font-size: 2rem; color: #7fb4d4; margin-bottom: 1rem; display: block; }
 .legacy-quote blockquote {
     font-family: 'Cormorant Garamond', serif;
@@ -402,18 +410,18 @@ h3 { font-size: 1.3rem; }
     line-height: 1.5;
     margin-bottom: 1rem;
 }
-.legacy-quote cite { color: rgba(255,255,255,.6); font-size: .9rem; }
-.bible-verse {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    margin-top: 1.5rem;
-    background: rgba(255,255,255,.1);
-    color: #a8d8f0;
+.legacy-quote cite {
+    display: block;
+    color: rgba(255,255,255,.9);
+    font-size: .9rem;
+    font-style: normal;
+    font-weight: 600;
+}
+.legacy-quote-role {
+    display: block;
+    margin-top: .15rem;
+    color: rgba(255,255,255,.6);
     font-size: .82rem;
-    font-weight: 500;
-    padding: .4rem 1rem;
-    border-radius: 30px;
 }
 
 /* ============================================================
@@ -1001,51 +1009,6 @@ footer {
     line-height: 1.65;
 }
 .moment-conclusion strong { color: var(--blue-dark); }
-
-.justice-reflection {
-    margin-top: 1.5rem;
-    padding: 1.4rem 1.6rem;
-    border-left: 4px solid var(--blue-mid);
-    border-radius: 0 12px 12px 0;
-    background: linear-gradient(135deg, #f4f9fe, #fff);
-}
-.justice-reflection h4 {
-    margin-bottom: .7rem;
-    color: var(--blue-dark);
-    font-size: .9rem;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-}
-.justice-reflection h4 i {
-    margin-right: .4rem;
-    color: var(--blue-mid);
-}
-.justice-reflection blockquote {
-    margin: 0;
-    color: var(--text-mid);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem;
-    font-style: italic;
-    line-height: 1.55;
-}
-.justice-reflection blockquote footer {
-    display: flex;
-    flex-direction: column;
-    margin-top: .9rem;
-    font-family: 'Inter', sans-serif;
-    font-size: .86rem;
-    font-style: normal;
-}
-.justice-reflection cite {
-    color: var(--blue-dark);
-    font-style: normal;
-    font-weight: 700;
-}
-.justice-reflection blockquote footer span {
-    margin-top: .15rem;
-    color: var(--text-soft);
-    font-size: .8rem;
-}
 
 .moment-button:focus-visible {
     outline: 3px solid #ffb366;
