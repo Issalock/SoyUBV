@@ -6,6 +6,7 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
+    color-scheme: light;
     --blue-dark:  #0a2a4e;
     --blue-mid:   #1c6d9e;
     --blue-light: #7fb4d4;
@@ -121,6 +122,23 @@ h3 { font-size: 1.3rem; }
     background: linear-gradient(95deg, var(--blue-dark), var(--blue-mid));
     color: white;
 }
+
+.theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid rgba(28,109,158,.2);
+    border-radius: 50%;
+    background: var(--blue-pale);
+    color: var(--blue-dark);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.theme-toggle:hover { transform: translateY(-1px); border-color: var(--blue-mid); }
+.theme-toggle:focus-visible { outline: 3px solid #ffb366; outline-offset: 3px; }
 
 .hamburger {
     display: none;
@@ -304,13 +322,19 @@ h3 { font-size: 1.3rem; }
 
 .how-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+@media (max-width: 1199px) {
+    .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .how-grid { grid-template-columns: 1fr; }
 }
 .how-card {
     background: white;
     border-radius: var(--radius-lg);
-    padding: 2rem;
+    padding: 1.5rem;
     box-shadow: var(--shadow-sm);
     border: 1px solid rgba(28,109,158,.08);
     transition: var(--transition);
@@ -872,6 +896,219 @@ footer {
     .btn-primary, .btn-outline { justify-content: center; }
 }
 
+/* Tema oscuro */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --blue-dark: #bfd8f0;
+    --blue-mid: #76b8df;
+    --blue-light: #9acdea;
+    --blue-pale: #1b2c40;
+    --white: #101b2a;
+    --text-dark: #e8eff7;
+    --text-mid: #c3d1df;
+    --text-soft: #a0b2c5;
+    --shadow-sm: 0 4px 16px rgba(0,0,0,.24);
+    --shadow-md: 0 12px 32px rgba(0,0,0,.32);
+    --shadow-lg: 0 24px 48px rgba(0,0,0,.42);
+    --theme-page: #0a1422;
+    --theme-section: #0e1a2a;
+    --theme-surface: #142338;
+    --theme-surface-raised: #1a2b40;
+    --theme-border: #2b4158;
+}
+
+:root[data-theme="dark"] body {
+    background: var(--theme-page);
+    color: var(--text-dark);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+:root[data-theme="dark"] .navbar {
+    background: rgba(10,20,34,.96);
+    border-color: rgba(148,179,211,.18);
+    box-shadow: 0 2px 16px rgba(0,0,0,.3);
+}
+:root[data-theme="dark"] .theme-toggle {
+    border-color: var(--theme-border);
+    background: var(--theme-surface-raised);
+    color: #f3cb78;
+}
+:root[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #0b1b2c 0%, #123a5a 55%, #1b5276 100%);
+}
+:root[data-theme="dark"] .legacy-section,
+:root[data-theme="dark"] .reflections-section {
+    background: linear-gradient(135deg, #0b1524 0%, #102b46 100%);
+}
+:root[data-theme="dark"] .agradecimiento-hero {
+    background: linear-gradient(135deg, #0b1a2c 0%, #30214e 100%);
+}
+:root[data-theme="dark"] .proyecto-hero {
+    background: linear-gradient(125deg, #0b1a2c 0%, #15517a 62%, #713d24 100%);
+}
+:root[data-theme="dark"] .blue-grad,
+:root[data-theme="dark"] .nav-link.active-link,
+:root[data-theme="dark"] .how-btn:not(.orange-btn):not(.teal-btn),
+:root[data-theme="dark"] .full-btn:not(.orange-btn):not(.teal-btn),
+:root[data-theme="dark"] .moment-button:hover,
+:root[data-theme="dark"] .moment-button.active-moment,
+:root[data-theme="dark"] .material-tab.active-tab,
+:root[data-theme="dark"] .legal-doc {
+    background: linear-gradient(135deg, #12324f, #1d5d84);
+}
+:root[data-theme="dark"] .gratitude-banner,
+:root[data-theme="dark"] .gallery-preview,
+:root[data-theme="dark"] .project-introduction,
+:root[data-theme="dark"] .materials-gallery {
+    background: var(--theme-section);
+}
+:root[data-theme="dark"] .how-section,
+:root[data-theme="dark"] .community-section,
+:root[data-theme="dark"] .thanks-section,
+:root[data-theme="dark"] .project-moments,
+:root[data-theme="dark"] .evaluation-section {
+    background: var(--theme-page);
+}
+:root[data-theme="dark"] .contact-section {
+    background: linear-gradient(135deg, #0b1524 0%, #12253a 100%);
+}
+:root[data-theme="dark"] .gratitude-card {
+    background: linear-gradient(135deg, #17283c, #1b3148);
+}
+:root[data-theme="dark"] .hero-badge-float,
+:root[data-theme="dark"] .how-card,
+:root[data-theme="dark"] .comm-card,
+:root[data-theme="dark"] .faq-item,
+:root[data-theme="dark"] .thanks-letter,
+:root[data-theme="dark"] .recog-card,
+:root[data-theme="dark"] .value-item,
+:root[data-theme="dark"] .value-definition,
+:root[data-theme="dark"] .introduction-card,
+:root[data-theme="dark"] .moment-content,
+:root[data-theme="dark"] .moment-button:not(.active-moment),
+:root[data-theme="dark"] .material-item,
+:root[data-theme="dark"] .photo-pagination button,
+:root[data-theme="dark"] .doc-item,
+:root[data-theme="dark"] .pub-item,
+:root[data-theme="dark"] .evaluation-card,
+:root[data-theme="dark"] .contact-card,
+:root[data-theme="dark"] .contact-message,
+:root[data-theme="dark"] .law-item {
+    background: var(--theme-surface);
+}
+:root[data-theme="dark"] .gratitude-icon,
+:root[data-theme="dark"] .how-tag,
+:root[data-theme="dark"] .moment-details > div,
+:root[data-theme="dark"] .material-tab,
+:root[data-theme="dark"] .photo-preview-button,
+:root[data-theme="dark"] .doc-btn {
+    background: var(--theme-surface-raised);
+}
+:root[data-theme="dark"] .btn-primary {
+    background: #e4eff9;
+    color: #15324d;
+}
+:root[data-theme="dark"] .gallery-img,
+:root[data-theme="dark"] .material-preview,
+:root[data-theme="dark"] .pub-image {
+    background: linear-gradient(135deg, #1a2c40, #243b52);
+}
+:root[data-theme="dark"] .form-group input,
+:root[data-theme="dark"] .form-group textarea,
+:root[data-theme="dark"] .form-group select {
+    border-color: var(--theme-border);
+    background: #0e1a29;
+    color: var(--text-dark);
+}
+:root[data-theme="dark"] .form-group input::placeholder,
+:root[data-theme="dark"] .form-group textarea::placeholder {
+    color: #91a5ba;
+}
+:root[data-theme="dark"] .photo-preview-button { background: #18293c; }
+:root[data-theme="dark"] .photo-lightbox img { background: #0a1422; }
+:root[data-theme="dark"] .material-action {
+    background: rgba(12,25,40,.92);
+    color: #e8eff7;
+}
+:root[data-theme="dark"] .material-action:hover { background: #1d3853; }
+:root[data-theme="dark"] .photo-pagination button:hover:not(:disabled),
+:root[data-theme="dark"] .photo-pagination button[aria-current="page"],
+:root[data-theme="dark"] .doc-btn:hover,
+:root[data-theme="dark"] .law-download:hover,
+:root[data-theme="dark"] .photo-lightbox-close:hover {
+    border-color: #2a628a;
+    background: #24577b;
+    color: white;
+}
+:root[data-theme="dark"] .contact-btn:hover {
+    transform: translateY(-2px);
+}
+:root[data-theme="dark"] .tiktok-btn:hover {
+    background: #291624;
+    color: #ff729b;
+    border-color: #ff729b;
+}
+:root[data-theme="dark"] .instagram-btn:hover {
+    background: #251b32;
+    color: #c49be8;
+    border-color: #c49be8;
+}
+:root[data-theme="dark"] .email-btn:hover {
+    background: #202338;
+    color: #a9c5ff;
+    border-color: #a9c5ff;
+}
+:root[data-theme="dark"] .laws-disclaimer {
+    border-color: #68572d;
+    background: #302918;
+}
+:root[data-theme="dark"] .laws-disclaimer i,
+:root[data-theme="dark"] .laws-disclaimer p { color: #f1d78f; }
+:root[data-theme="dark"] footer {
+    background: #08111e;
+    color: rgba(232,239,247,.76);
+}
+:root[data-theme="dark"] .toast { background: #203954; }
+
+:root[data-theme="dark"] .nav-link.active-link,
+:root[data-theme="dark"] .how-btn:not(.orange-btn):not(.teal-btn),
+:root[data-theme="dark"] .full-btn:not(.orange-btn):not(.teal-btn),
+:root[data-theme="dark"] .moment-button.active-moment,
+:root[data-theme="dark"] .material-tab.active-tab {
+    color: white;
+}
+:root[data-theme="dark"] .btn-outline { color: white; }
+:root[data-theme="dark"] .how-tag { color: var(--blue-mid); }
+:root[data-theme="dark"] .photo-pagination button { border-color: var(--theme-border); }
+:root[data-theme="dark"] .laws-section { border-color: var(--theme-border); }
+:root[data-theme="dark"] .letter-header,
+:root[data-theme="dark"] .letter-signature,
+:root[data-theme="dark"] .moment-conclusion,
+:root[data-theme="dark"] .how-card,
+:root[data-theme="dark"] .gallery-card,
+:root[data-theme="dark"] .comm-card,
+:root[data-theme="dark"] .faq-item,
+:root[data-theme="dark"] .thanks-letter,
+:root[data-theme="dark"] .recog-card,
+:root[data-theme="dark"] .value-item,
+:root[data-theme="dark"] .value-definition,
+:root[data-theme="dark"] .moment-content,
+:root[data-theme="dark"] .moment-button:not(.active-moment),
+:root[data-theme="dark"] .material-item,
+:root[data-theme="dark"] .doc-item,
+:root[data-theme="dark"] .pub-item,
+:root[data-theme="dark"] .evaluation-card,
+:root[data-theme="dark"] .contact-card,
+:root[data-theme="dark"] .law-item {
+    border-color: var(--theme-border);
+}
+@media (max-width: 900px) {
+    :root[data-theme="dark"] .nav-links { background: var(--theme-surface); }
+}
+:root[data-theme="dark"] .photo-preview-button::after {
+    background: rgba(12,25,40,.92);
+}
+:root[data-theme="dark"] .theme-toggle:hover { background: #223b55; }
 
 /* ============================================================
    PÁGINA EL PROYECTO - ESTILOS ESPECÍFICOS

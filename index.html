@@ -4,10 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VENCEDORES DE LAS LUCES · UBV</title>
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+            try {
+                const savedTheme = localStorage.getItem('soyubv-theme');
+                const hasSavedTheme = savedTheme === 'dark' || savedTheme === 'light';
+                root.dataset.theme = hasSavedTheme ? savedTheme : (systemTheme.matches ? 'dark' : 'light');
+                root.dataset.themeMode = hasSavedTheme ? 'manual' : 'system';
+            } catch (error) {
+                root.dataset.theme = systemTheme.matches ? 'dark' : 'light';
+                root.dataset.themeMode = 'system';
+                console.warn('No se pudo leer la preferencia del tema; se usará la del sistema.', error);
+            }
+        })();
+    </script>
     <link rel="icon" type="image/x-icon" href="ubv.ico">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=project-publications-clean-1">
+    <link rel="stylesheet" href="style.css?v=site-theme-toggle-1">
 </head>
 <body>
 
@@ -30,6 +47,9 @@
             <li><a href="#" onclick="showPage('proyecto')" data-page="proyecto" class="nav-link"><i class="fas fa-road"></i> El Proyecto</a></li>
             <li><a href="#" onclick="showPage('agradecimiento')" data-page="agradecimiento" class="nav-link"><i class="fas fa-heart"></i> Agradecimiento UBV</a></li>
         </ul>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema oscuro" aria-pressed="false" title="Cambiar a tema oscuro">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
     </div>
 </nav>
 
@@ -1199,6 +1219,43 @@ if (valuesGrid && valueDefinitionTitle && valueDefinitionText) {
         });
         valueDefinitionTitle.textContent = button.querySelector('span').textContent.trim();
         valueDefinitionText.textContent = button.dataset.definition;
+    });
+}
+
+const themeToggle = document.getElementById('themeToggle');
+const themePreference = window.matchMedia('(prefers-color-scheme: dark)');
+const themeRoot = document.documentElement;
+
+function applyTheme(theme) {
+    themeRoot.dataset.theme = theme;
+    if (!themeToggle) return;
+
+    const isDark = theme === 'dark';
+    const icon = themeToggle.querySelector('i');
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    themeToggle.title = isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+    if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+}
+
+if (themeToggle) {
+    applyTheme(themeRoot.dataset.theme);
+    themeToggle.addEventListener('click', () => {
+        const nextTheme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+        themeRoot.dataset.themeMode = 'manual';
+        applyTheme(nextTheme);
+
+        try {
+            localStorage.setItem('soyubv-theme', nextTheme);
+        } catch (error) {
+            console.warn('No se pudo guardar la preferencia del tema.', error);
+        }
+    });
+
+    themePreference.addEventListener('change', event => {
+        if (themeRoot.dataset.themeMode === 'system') {
+            applyTheme(event.matches ? 'dark' : 'light');
+        }
     });
 }
 </script>
