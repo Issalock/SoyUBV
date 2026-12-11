@@ -468,7 +468,16 @@ h3 { font-size: 1.3rem; }
     transition: var(--transition);
     box-shadow: var(--shadow-sm);
 }
+.gallery-card[href] {
+    color: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
 .gallery-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.gallery-card:focus-visible {
+    outline: 3px solid #ffb366;
+    outline-offset: 3px;
+}
 .gallery-img {
     width: 100%;
     aspect-ratio: 4/3;
@@ -1004,6 +1013,16 @@ footer {
 :root[data-theme="dark"] .doc-btn {
     background: var(--theme-surface-raised);
 }
+:root[data-theme="dark"] .moment-content {
+    background: #1d334a;
+}
+:root[data-theme="dark"] .moment-details > div,
+:root[data-theme="dark"] .methodology-note {
+    background: #29445b;
+}
+:root[data-theme="dark"] .methodology-note {
+    border-left-color: var(--blue-light);
+}
 :root[data-theme="dark"] .btn-primary {
     background: #e4eff9;
     color: #15324d;
@@ -1346,11 +1365,32 @@ footer {
 .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
 .photo-item { min-width: 0; }
 .materials-grid.photo-gallery-grid {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1rem;
     margin-bottom: 0;
 }
 .photo-gallery-grid .photo-item { min-width: 0; }
+.gallery-videos { margin-top: 2rem; }
+.gallery-videos h3 { margin-bottom: 1rem; }
+.materials-grid.gallery-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 900px;
+    margin-bottom: 0;
+}
+.video-item video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #101820;
+    object-fit: contain;
+}
+.video-caption {
+    margin: 0;
+    padding: .75rem;
+    color: var(--text-mid);
+    font-size: .82rem;
+    overflow-wrap: anywhere;
+}
 .photo-preview-button {
     display: block;
     width: 100%;
@@ -1495,8 +1535,11 @@ footer {
 
 @media (max-width: 768px) {
     .materials-grid.photo-gallery-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: .75rem;
+    }
+    .materials-grid.gallery-video-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -1593,6 +1636,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
 }
 .doc-btn:hover { background: var(--blue-mid); color: white; }
 

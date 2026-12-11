@@ -23,7 +23,7 @@
             }
         })();
     </script>
-    <link rel="icon" type="image/x-icon" href="ubv.ico">
+    <link rel="icon" type="image/jpeg" href="media/ubv01.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="style.css?v=site-documents-grid-1">
@@ -173,7 +173,6 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag"><i class="fas fa-camera"></i> GALERÍA</span>
-                <h2>Momentos del Proyecto</h2>
                 <p class="section-desc">Fotografías que capturan el trabajo, la dedicación y el encuentro entre la UBV y la comunidad.</p>
             </div>
             <div class="gallery-grid" id="galleryGrid"></div>
@@ -453,7 +452,7 @@
     </section>
 
     <!-- GALERÍA DE MATERIALES -->
-    <section class="materials-gallery">
+    <section class="materials-gallery" id="projectMaterialsGallery">
         <div class="container">
             <div class="section-header">
                 <span class="section-tag"><i class="fas fa-folder-open"></i> MATERIALES</span>
@@ -464,6 +463,15 @@
             <div class="materials-tabs">
                 <button class="material-tab active-tab" data-category="fotos" onclick="showMaterials('fotos')">
                     <i class="fas fa-camera"></i> Fotografías
+                </button>
+                <button class="material-tab" data-category="talleres" onclick="showMaterials('talleres')">
+                    <i class="fas fa-chalkboard-user"></i> Talleres
+                </button>
+                <button class="material-tab" data-category="trabajo-campo" onclick="showMaterials('trabajo-campo')">
+                    <i class="fas fa-camera-retro"></i> Trabajo de Campo
+                </button>
+                <button class="material-tab" data-category="encuentro-vecinal" onclick="showMaterials('encuentro-vecinal')">
+                    <i class="fas fa-people-group"></i> Encuentro vecinal
                 </button>
                 <button class="material-tab" data-category="documentos" onclick="showMaterials('documentos')">
                     <i class="fas fa-file-alt"></i> Documentos
@@ -481,35 +489,60 @@
                     <nav class="photo-pagination" id="photoPagination" aria-label="Paginación de fotografías" hidden></nav>
                 </div>
 
+                <div id="materials-talleres" class="materials-section">
+                    <div class="materials-grid photo-gallery-grid" id="talleresGrid"></div>
+                    <nav class="photo-pagination" id="talleresPagination" aria-label="Paginación de Talleres" hidden></nav>
+                </div>
+
+                <div id="materials-trabajo-campo" class="materials-section">
+                    <div class="materials-grid photo-gallery-grid" id="trabajoCampoGrid"></div>
+                    <nav class="photo-pagination" id="trabajoCampoPagination" aria-label="Paginación de Trabajo de Campo" hidden></nav>
+                    <div class="gallery-videos">
+                        <h3>Videos de Trabajo de Campo</h3>
+                        <div class="materials-grid gallery-video-grid" id="trabajoCampoVideosGrid"></div>
+                    </div>
+                </div>
+
+                <div id="materials-encuentro-vecinal" class="materials-section">
+                    <div class="materials-grid photo-gallery-grid" id="encuentroVecinalGrid"></div>
+                    <nav class="photo-pagination" id="encuentroVecinalPagination" aria-label="Paginación de Encuentro vecinal" hidden></nav>
+                </div>
+
                 <!-- DOCUMENTOS -->
                 <div id="materials-documentos" class="materials-section">
                     <div class="documents-list">
                         <div class="doc-item">
                             <div class="doc-icon legal-doc"><i class="fas fa-balance-scale"></i></div>
                             <div class="doc-info">
-                                <h4>Marco Legal del Proyecto</h4>
-                                <p>Constitución Nacional, leyes orgánicas y normativas aplicables</p>
-                                <span class="doc-meta">PDF • 2.3 MB • Actualizado</span>
+                                <h4>Capítulos I, II y III · Proyecto 4201-N</h4>
+                                <p>Informe del proyecto comunitario.</p>
+                                <span class="doc-meta">PDF</span>
                             </div>
-                            <button class="doc-btn"><i class="fas fa-download"></i></button>
+                            <a class="doc-btn" href="doc/CAPITULOS%20I,%20II%20Y%20III%204201N.pdf" download aria-label="Descargar capítulos I, II y III del proyecto">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                            </a>
                         </div>
                         <div class="doc-item">
-                            <div class="doc-icon proposal-doc"><i class="fas fa-file-contract"></i></div>
+                            <div class="doc-icon proposal-doc"><i class="fas fa-file-powerpoint"></i></div>
                             <div class="doc-info">
-                                <h4>Propuesta Inicial del Proyecto</h4>
-                                <p>Documento base con objetivos, metodología y cronograma</p>
-                                <span class="doc-meta">DOCX • 1.8 MB • Marzo 2026</span>
+                                <h4>Láminas de presentación</h4>
+                                <p>Orientación sociojurídica para la conformación de jueces de paz comunal.</p>
+                                <span class="doc-meta">Presentación · PDF</span>
                             </div>
-                            <button class="doc-btn"><i class="fas fa-download"></i></button>
+                            <a class="doc-btn" href="doc/ORIENTACI%C3%93N%20SOCIO%20JUR%C3%8DDICA%20A%20LOS%20MIEMBROS%20DEL%20CONSEJO%20COMUNAL%20VENCEDORES%20DE%20LAS%20LUCES%20EN%20LA%20CONFORMACI%C3%93N%20DE%20LOS%20JUECES%20DE%20PAZ%20COMUNAL.pdf" download aria-label="Descargar láminas de presentación">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                            </a>
                         </div>
                         <div class="doc-item">
                             <div class="doc-icon report-doc"><i class="fas fa-chart-line"></i></div>
                             <div class="doc-info">
-                                <h4>Informe de Avance</h4>
-                                <p>Resultados parciales y evaluación del impacto comunitario</p>
-                                <span class="doc-meta">PDF • 3.1 MB • Abril 2026</span>
+                                <h4>Resumen de Ponencias UBV 2026</h4>
+                                <p>Ponencias realizadas en el Salón Simón Bolívar, ubicado en la Universidad Bolivariana de Venezuela (UBV).</p>
+                                <span class="doc-meta">PDF</span>
                             </div>
-                            <button class="doc-btn"><i class="fas fa-download"></i></button>
+                            <a class="doc-btn" href="doc/Resumen_Ponencias_UBV_2026.pdf" download aria-label="Descargar resumen de ponencias UBV 2026">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
 
@@ -749,38 +782,32 @@
             <div class="contact-grid">
                 <div class="contact-card tiktok-card">
                     <div class="contact-icon">
-                        <img src="Tiktok.png" alt="TikTok" class="social-icon" onerror="this.parentElement.innerHTML='<i class=\'fab fa-tiktok\'></i>'">
+                        <i class="fab fa-tiktok" aria-hidden="true"></i>
                     </div>
                     <div class="contact-info">
                         <h3>TikTok</h3>
-                        <p>Síguenos para ver contenido educativo y momentos del proyecto</p>
-                        <a href="#" class="contact-btn tiktok-btn">
-                            <i class="fab fa-tiktok"></i> Seguir en TikTok
-                        </a>
+                        <p>Perfil social no configurado.</p>
                     </div>
                 </div>
 
                 <div class="contact-card instagram-card">
                     <div class="contact-icon">
-                        <img src="instagram.png" alt="Instagram" class="social-icon" onerror="this.parentElement.innerHTML='<i class=\'fab fa-instagram\'></i>'">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
                     </div>
                     <div class="contact-info">
                         <h3>Instagram</h3>
-                        <p>Fotos y stories de nuestro trabajo en la comunidad</p>
-                        <a href="#" class="contact-btn instagram-btn">
-                            <i class="fab fa-instagram"></i> Seguir en Instagram
-                        </a>
+                        <p>Perfil social no configurado.</p>
                     </div>
                 </div>
 
                 <div class="contact-card email-card">
                     <div class="contact-icon">
-                        <img src="Gmail-1.png" alt="Gmail" class="social-icon" onerror="this.parentElement.innerHTML='<i class=\'fas fa-envelope\'></i>'">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
                     </div>
                     <div class="contact-info">
                         <h3>Correo Electrónico</h3>
                         <p>Escríbenos directamente para consultas o colaboraciones</p>
-                        <a href="mailto:soyubv@gmail.com" class="contact-btn email-btn">
+                        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=soyubv%40gmail.com&amp;su=Contacto%20desde%20Soy%20UBV" class="contact-btn email-btn" target="_blank" rel="noopener noreferrer" aria-label="Redactar correo para soyubv@gmail.com en Gmail">
                             <i class="fas fa-envelope"></i> Enviar correo
                         </a>
                     </div>
@@ -867,6 +894,13 @@ function showPage(pageId) {
     return false;
 }
 
+function openMaterialGallery(category) {
+    showPage('proyecto');
+    showMaterials(category);
+    scrollToSection('projectMaterialsGallery');
+    return false;
+}
+
 // ── Scroll a sección dentro de la página actual ──
 function scrollToSection(id) {
     const el = document.getElementById(id);
@@ -879,35 +913,178 @@ document.getElementById('hamburger').addEventListener('click', () => {
 });
 
 // ── Galería dinámica ──
+const MEDIA_ROOT = 'media/Multimedia%20para%20la%20WEB/';
+function relativePath(...parts) {
+    return parts.map(part => encodeURIComponent(part)).join('/');
+}
+
+function mediaPath(folder, name) {
+    return MEDIA_ROOT + relativePath(folder, name);
+}
+
+const TALLERES_MEDIA = [
+    ...mediaFiles('talleres', [
+        'IMG-20261126-WA0016.jpg',
+        'IMG-20261126-WA0017.jpg',
+        'IMG-20261211-WA0090.jpg',
+        'IMG-20261211-WA0095.jpg',
+        'IMG-20261211-WA0096.jpg',
+        'IMG-20261211-WA0101.jpg',
+        'indemnidad sexual.png',
+        'taller (1).jpg',
+        'taller (2).jpg',
+        'taller (3).jpg',
+        'IMG-20260418-WA0025.jpg',
+        'IMG-20260418-WA0029.jpg',
+        'IMG-20260418-WA0031.jpg',
+        'IMG-20260418-WA0046.jpg',
+        'IMG-20260418-WA0050.jpg',
+        'IMG-20260418-WA0052.jpg',
+        'IMG-20261211-WA0310.jpg',
+        'IMG-20261211-WA0314.jpg',
+        'IMG-20261211-WA0331.jpg',
+        'IMG-20261211-WA0333.jpg',
+        'IMG-20261211-WA0338.jpg',
+        'IMG-20261211-WA0339.jpg',
+        'Image_9c58hw9c58hw9c58.jpg',
+        'mage_1394nu1394nu1394.jpg',
+        'WhatsApp Image 2026-04-18 at 14.29.57.jpeg',
+        'WhatsApp Image 2026-04-18 at 16.46.09.jpeg',
+        'WhatsApp Image 2026-04-18 at 16.46.15.jpeg',
+        'WhatsApp Image 2026-04-18 at 16.46.21.jpeg',
+        'WhatsApp Image 2026-04-18 at 16.46.31.jpeg',
+        'WhatsApp Image 2026-04-18 at 16.46.42.jpeg',
+        'WhatsApp Image 2026-04-18 at 21.08.50.jpeg',
+        'WhatsApp Image 2026-04-18 at 21.08.54.jpeg',
+        'WhatsApp Image 2026-04-18 at 21.08.55 (1).jpeg',
+        'WhatsApp Image 2026-04-18 at 21.08.55.jpeg',
+        'WhatsApp Image 2026-04-18 at 21.08.59.jpeg'
+    ]),
+    ...mediaFiles('talleres', [
+        'taller (1).mp4',
+        'taller (2).mp4',
+        'taller (3).mp4',
+        'taller (4).mp4',
+        'taller (5).mp4'
+    ]).map(media => ({ ...media, type: 'video' }))
+];
+const TALLERES_PHOTOS = TALLERES_MEDIA.filter(media => media.type !== 'video');
+
+const ENCOUNTER_PHOTOS = [
+    'IMG-20261211-WA0053.jpg',
+    'IMG-20261211-WA0054.jpg',
+    'IMG-20261211-WA0056.jpg',
+    'IMG-20261211-WA0058.jpg',
+    'IMG-20261211-WA0063.jpg',
+    'IMG-20261211-WA0066.jpg',
+    'IMG-20261211-WA0068.jpg',
+    'IMG-20261211-WA0073.jpg',
+    'IMG-20261211-WA0239.jpg',
+    'WhatsApp Image 2026-04-18 at 16.45.43.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.45.48.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.45.55.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.46.05.jpeg',
+    'WhatsApp Image 2026-04-18 at 16.46.25.jpeg'
+].map(name => ({ name, src: mediaPath('encuentro vecinal', name) }));
+
+const FIELDWORK_MEDIA = [
+    ...mediaFiles('trabajo de Campo', [
+        '20260411_150630.jpg',
+        'Gemini_Generated_Image_4p36484p36484p36.jpg',
+        'IMG-20261101-WA0098.jpg',
+        'IMG-20261101-WA0100.jpg',
+        'IMG-20261101-WA0101.jpg',
+        'IMG-20261101-WA0102.jpg',
+        'IMG-20261101-WA0104.jpg',
+        'IMG-20261101-WA0107.jpg',
+        'IMG-20261101-WA0109.jpg',
+        'IMG-20261101-WA0111.jpg',
+        'IMG-20261101-WA0120.jpg',
+        'IMG-20261101-WA0121.jpg',
+        'IMG-20261101-WA0132.jpg',
+        'IMG-20261101-WA0134.jpg',
+        'IMG-20261101-WA0135.jpg',
+        'IMG-20261101-WA0136.jpg',
+        'IMG-20261101-WA0137.jpg',
+        'IMG-20261101-WA0139.jpg',
+        'IMG-20261101-WA0140.jpg',
+        'IMG-20261211-WA0285.jpg',
+        'Trabajo de Campo.jpeg',
+        'WhatsApp Image 2026-05-30 at 10.49.59 (1).jpeg',
+        'WhatsApp Image 2026-05-30 at 10.50.35.jpeg',
+        'WhatsApp Image 2026-05-30 at 10.50.36 (1).jpeg',
+        'WhatsApp Image 2026-05-30 at 10.50.36.jpeg',
+        'WhatsApp Image 2026-05-30 at 10.51.03 (1).jpeg',
+        'WhatsApp Image 2026-05-30 at 10.51.03 (2).jpeg',
+        'WhatsApp Image 2026-05-30 at 10.51.03.jpeg',
+        'WhatsApp Image 2026-05-30 at 10.52.58 (1).jpeg',
+        'WhatsApp Image 2026-05-30 at 10.52.58.jpeg',
+        'WhatsApp Image 2026-05-30 at 10.53.56.jpeg',
+        'WhatsApp Image 2026-05-30 at 10.53.57.jpeg',
+        'WhatsApp Image 2026-05-30 at 10.53.58.jpeg',
+        'WhatsApp Image 2026-05-30 at 11.01.09.jpeg',
+        'WhatsApp Image 2026-05-30 at 11.10.26.jpeg',
+        'WhatsApp Image 2026-05-30 at 11.20.41.jpeg',
+        'WhatsApp Image 2026-05-30 at 11.20.42.jpeg'
+    ]),
+    {
+        name: '20260411_124704.mp4',
+        type: 'video',
+        src: mediaPath('trabajo de Campo', '20260411_124704.mp4')
+    },
+    {
+        name: 'WhatsApp Video 2026-04-18 at 17.18.06.mp4',
+        type: 'video',
+        src: relativePath('fotos demografia', 'Multimedia para la WEB', 'Trabajo de Campo', 'WhatsApp Video 2026-04-18 at 17.18.06.mp4')
+    }
+];
+const FIELDWORK_PHOTOS = FIELDWORK_MEDIA.filter(media => media.type !== 'video');
+const FIELDWORK_VIDEOS = FIELDWORK_MEDIA.filter(media => media.type === 'video');
+
 const galleryItems = [
     {
-        title: "Trabajo en campo",
+        title: "Trabajo de Campo",
         type: "image",
-        src: "fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/Trabajo%20de%20Campo.jpeg"
+        src: mediaPath('trabajo de Campo', 'Trabajo de Campo.jpeg'),
+        action: "trabajo-campo"
     },
-    { title: "Talleres", icon: "fas fa-chalkboard-user" },
+    {
+        title: "Talleres",
+        type: "image",
+        src: TALLERES_PHOTOS[0].src,
+        action: "talleres"
+    },
     {
         title: "Socialización del proyecto",
         type: "image",
-        src: "fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/Dise%C3%B1o%20sin%20t%C3%ADtulo.png"
+        src: mediaPath('equ UBV', 'Diseño sin título.png')
     },
     {
         title: "Encuentro vecinal",
         type: "image",
-        src: "fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/encuentro%20comunidad.jpeg"
+        src: ENCOUNTER_PHOTOS[0].src,
+        action: "encuentro-vecinal"
     },
     {
         title: "Equipo UBV",
         type: "image",
-        src: "fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/equipo%20UBV.jpeg"
+        src: mediaPath('equ UBV', 'equipo UBV.jpeg')
     }
 ];
 
 const grid = document.getElementById('galleryGrid');
 if (grid) {
     galleryItems.forEach(item => {
-        const card = document.createElement('div');
+        const card = document.createElement(item.action ? 'a' : 'div');
         card.className = 'gallery-card';
+        if (item.action) {
+            card.href = `#materials-${item.action}`;
+            card.setAttribute('aria-label', `Abrir la galería de ${item.title}`);
+            card.addEventListener('click', event => {
+                event.preventDefault();
+                openMaterialGallery(item.action);
+            });
+        }
         const media = document.createElement('div');
         media.className = 'gallery-img';
 
@@ -941,47 +1118,61 @@ let photosLoadPromise;
 let photoCards = [];
 let currentPhotoPage = 1;
 
-const PHOTO_WORK_PATH = 'fotos%20demografia/Multimedia%20para%20la%20WEB/Trabajo%20de%20Campo/';
-const PHOTO_READY_PATH = 'fotos%20demografia/Multimedia%20para%20la%20WEB/Material%20listo%20para%20la%20web/';
+function mediaFiles(folder, names) {
+    return names.map(name => ({ name, src: mediaPath(folder, name) }));
+}
+
 const PHOTO_GALLERY_FILES = [
-    'Mapa Demografia.jpeg',
-    '1776176786810.png',
-    '1776178344635.png',
-    '20260411_143237.jpg',
-    '20260411_143410.jpg',
-    '20260411_144343.jpg',
-    'Image_an08xqan08xqan08.jpg',
-    'Image_b0ul8jb0ul8jb0ul.jpg',
-    'WhatsApp Image 2026-05-30 at 10.49.58 (1).jpeg',
-    'Gemini_Generated_Image_4p36484p36484p36.jpg',
-    '20260411_150630.jpg',
-    'WhatsApp Image 2026-05-30 at 10.49.59 (1).jpeg',
-    'WhatsApp Image 2026-05-30 at 10.50.35.jpeg',
-    'WhatsApp Image 2026-05-30 at 10.50.36 (1).jpeg',
-    'WhatsApp Image 2026-05-30 at 10.51.03 (1).jpeg',
-    'WhatsApp Image 2026-05-30 at 11.01.09.jpeg',
-    '1er momento.jpg',
-    'IMG-20260418-WA0046.jpg',
-    'mage_1394nu1394nu1394.jpg',
-    'WhatsApp Image 2026-04-18 at 14.29.57.jpeg',
-    'WhatsApp Image 2026-04-18 at 16.46.42.jpeg',
-    'WhatsApp Image 2026-04-18 at 21.08.55.jpeg',
-    'encuentro comunidad.jpeg',
-    'WhatsApp Image 2026-04-18 at 16.45.43.jpeg',
-    'WhatsApp Image 2026-04-18 at 16.45.48.jpeg',
-    'WhatsApp Image 2026-04-18 at 16.45.55.jpeg',
-    'WhatsApp Image 2026-04-18 at 16.46.05.jpeg',
-    'WhatsApp Image 2026-04-18 at 16.46.25.jpeg',
-    'WhatsApp Image 2026-04-18 at 21.08.59.jpeg',
-    'Trabajo de Campo.jpeg'
+    ...mediaFiles('territorio', [
+        'Mapa Demografia.jpeg',
+        '1776176786810.png',
+        '1776178344635.png',
+        '20260411_143237.jpg',
+        '20260411_143410.jpg',
+        '20260411_144343.jpg',
+        'Image_an08xqan08xqan08.jpg',
+        'Image_b0ul8jb0ul8jb0ul.jpg',
+        'WhatsApp Image 2026-05-30 at 10.49.58 (1).jpeg'
+    ]),
+    ...mediaFiles('trabajo de Campo', [
+        'Gemini_Generated_Image_4p36484p36484p36.jpg',
+        '20260411_150630.jpg',
+        'WhatsApp Image 2026-05-30 at 10.49.59 (1).jpeg',
+        'WhatsApp Image 2026-05-30 at 10.50.35.jpeg',
+        'WhatsApp Image 2026-05-30 at 10.50.36 (1).jpeg',
+        'WhatsApp Image 2026-05-30 at 10.51.03 (1).jpeg',
+        'WhatsApp Image 2026-05-30 at 11.01.09.jpeg'
+    ]),
+    ...mediaFiles('equ UBV', [
+        '1er momento.jpg',
+        'encuentro comunidad.jpeg'
+    ]),
+    ...mediaFiles('trabajo de Campo', ['Trabajo de Campo.jpeg'])
 ];
-const PHOTO_READY_NAMES = new Set([
-    'Mapa Demografia.jpeg',
-    'encuentro comunidad.jpeg',
-    'Trabajo de Campo.jpeg'
-]);
-const HIDDEN_PHOTO_NAMES = new Set(['ec596483b828435f9db707dcc8737355.jpg']);
-const PHOTOS_PER_PAGE = 12;
+const PHOTOS_PER_PAGE = 10;
+const PAGINATED_GALLERIES = {
+    talleres: {
+        items: TALLERES_MEDIA,
+        gridId: 'talleresGrid',
+        paginationId: 'talleresPagination',
+        cards: null,
+        currentPage: 1
+    },
+    'trabajo-campo': {
+        items: FIELDWORK_PHOTOS,
+        gridId: 'trabajoCampoGrid',
+        paginationId: 'trabajoCampoPagination',
+        cards: null,
+        currentPage: 1
+    },
+    'encuentro-vecinal': {
+        items: ENCOUNTER_PHOTOS,
+        gridId: 'encuentroVecinalGrid',
+        paginationId: 'encuentroVecinalPagination',
+        cards: null,
+        currentPage: 1
+    }
+};
 
 function openPhotoDatabase() {
     if (!window.indexedDB) {
@@ -1022,28 +1213,55 @@ function getSavedPhotos() {
 }
 
 function showMaterials(category) {
-    // Actualizar tabs
+    const selectedTab = document.querySelector(`[data-category="${category}"]`);
+    const selectedSection = document.getElementById(`materials-${category}`);
+    if (!selectedTab || !selectedSection) return;
+
     document.querySelectorAll('.material-tab').forEach(tab => tab.classList.remove('active-tab'));
-    document.querySelector(`[data-category="${category}"]`).classList.add('active-tab');
-    
-    // Mostrar sección correspondiente
+    selectedTab.classList.add('active-tab');
     document.querySelectorAll('.materials-section').forEach(section => section.classList.remove('active-materials'));
-    document.getElementById(`materials-${category}`).classList.add('active-materials');
-    
-    // Cargar contenido específico
+    selectedSection.classList.add('active-materials');
+
     if (category === 'fotos') loadPhotos();
+    if (PAGINATED_GALLERIES[category]) loadMediaGallery(category);
+}
+
+function loadMediaGallery(category) {
+    const gallery = PAGINATED_GALLERIES[category];
+    const grid = document.getElementById(gallery.gridId);
+    if (!grid) return;
+
+    if (category === 'trabajo-campo') loadVideoGallery('trabajoCampoVideosGrid', FIELDWORK_VIDEOS);
+    if (!gallery.cards) {
+        gallery.cards = gallery.items.map(media => (
+            media.type === 'video' ? addVideoCard(media) : addPhotoCard(media)
+        ));
+    }
+    renderMediaGallery(gallery);
+}
+
+function loadVideoGallery(gridId, videos) {
+    const grid = document.getElementById(gridId);
+    if (!grid || grid.childElementCount) return;
+    grid.replaceChildren(...videos.map(addVideoCard));
+}
+
+function renderMediaGallery(gallery) {
+    const grid = document.getElementById(gallery.gridId);
+    const pagination = document.getElementById(gallery.paginationId);
+    if (!grid || !pagination || !gallery.cards) return;
+
+    renderPaginatedCards(gallery.cards, grid, pagination, gallery.currentPage, page => {
+        gallery.currentPage = page;
+        renderMediaGallery(gallery);
+    });
 }
 
 function loadPhotos() {
     const fotosGrid = document.getElementById('fotosGrid');
     if (!fotosGrid || photosLoadPromise) return photosLoadPromise;
 
-    photoCards = PHOTO_GALLERY_FILES
-        .filter(name => !HIDDEN_PHOTO_NAMES.has(name.toLowerCase()))
-        .map(name => addPhotoCard({
-            name,
-            src: (PHOTO_READY_NAMES.has(name) ? PHOTO_READY_PATH : PHOTO_WORK_PATH) + encodeURIComponent(name)
-        }));
+    photoCards = PHOTO_GALLERY_FILES.map(photo => addPhotoCard(photo));
     currentPhotoPage = 1;
     renderPhotoPage();
     const listedNames = new Set(photoCards.map(card => card.dataset.photoName));
@@ -1052,7 +1270,7 @@ function loadPhotos() {
         savedPhotos.forEach(foto => {
             const name = foto.name || '';
             const normalizedName = name.toLowerCase();
-            if (!name || HIDDEN_PHOTO_NAMES.has(normalizedName) || listedNames.has(normalizedName)) return;
+            if (!name || listedNames.has(normalizedName)) return;
             photoCards.push(addPhotoCard({
                 name,
                 src: URL.createObjectURL(foto.blob)
@@ -1075,10 +1293,10 @@ function addPhotoCard(foto) {
     const preview = document.createElement('button');
     preview.type = 'button';
     preview.className = 'photo-preview-button';
-    preview.setAttribute('aria-label', 'Ampliar fotografía');
+    preview.setAttribute('aria-label', `Ampliar fotografía: ${foto.name}`);
     const image = document.createElement('img');
     image.src = foto.src;
-    image.alt = '';
+    image.alt = foto.name;
     image.loading = 'lazy';
     preview.appendChild(image);
     preview.addEventListener('click', () => openPhotoLightbox(foto.src));
@@ -1087,45 +1305,79 @@ function addPhotoCard(foto) {
     return item;
 }
 
+function addVideoCard(media) {
+    const item = document.createElement('div');
+    item.className = 'material-item video-item';
+
+    const video = document.createElement('video');
+    video.controls = true;
+    video.preload = 'metadata';
+    video.playsInline = true;
+    video.setAttribute('aria-label', `Video: ${media.name}`);
+    const source = document.createElement('source');
+    source.src = media.src;
+    source.type = 'video/mp4';
+    video.appendChild(source);
+
+    const caption = document.createElement('p');
+    caption.className = 'video-caption';
+    caption.textContent = media.name;
+    item.append(video, caption);
+    return item;
+}
+
 function renderPhotoPage() {
     const fotosGrid = document.getElementById('fotosGrid');
     const pagination = document.getElementById('photoPagination');
     if (!fotosGrid || !pagination) return;
 
-    const pageCount = Math.max(1, Math.ceil(photoCards.length / PHOTOS_PER_PAGE));
-    currentPhotoPage = Math.min(Math.max(currentPhotoPage, 1), pageCount);
-    const firstPhotoIndex = (currentPhotoPage - 1) * PHOTOS_PER_PAGE;
-    fotosGrid.replaceChildren(...photoCards.slice(firstPhotoIndex, firstPhotoIndex + PHOTOS_PER_PAGE));
+    renderPaginatedCards(photoCards, fotosGrid, pagination, currentPhotoPage, page => {
+        currentPhotoPage = page;
+        renderPhotoPage();
+    });
+}
 
+function renderPaginatedCards(cards, grid, pagination, currentPage, onPageChange) {
+    const pageCount = Math.max(1, Math.ceil(cards.length / PHOTOS_PER_PAGE));
+    currentPage = Math.min(Math.max(currentPage, 1), pageCount);
+    const firstCardIndex = (currentPage - 1) * PHOTOS_PER_PAGE;
+    grid.replaceChildren(...cards.slice(firstCardIndex, firstCardIndex + PHOTOS_PER_PAGE));
     pagination.replaceChildren();
     pagination.hidden = pageCount <= 1;
     if (pagination.hidden) return;
+
+    const goToPage = page => {
+        onPageChange(page);
+        const activePageButton = pagination.querySelector(`[data-gallery-page="${page}"]`);
+        if (activePageButton) activePageButton.focus();
+    };
 
     const previousButton = document.createElement('button');
     previousButton.type = 'button';
     previousButton.className = 'photo-page-button';
     previousButton.textContent = 'Anterior';
     previousButton.setAttribute('aria-label', 'Página anterior');
-    previousButton.disabled = currentPhotoPage === 1;
-    previousButton.addEventListener('click', () => changePhotoPage(currentPhotoPage - 1));
+    previousButton.disabled = currentPage === 1;
+    previousButton.addEventListener('click', () => goToPage(currentPage - 1));
     pagination.appendChild(previousButton);
 
     for (let page = 1; page <= pageCount; page += 1) {
         const pageButton = document.createElement('button');
         pageButton.type = 'button';
         pageButton.className = 'photo-page-button';
-        pageButton.dataset.photoPage = String(page);
+        pageButton.dataset.galleryPage = String(page);
+        if (pagination.id === 'photoPagination') pageButton.dataset.photoPage = String(page);
         pageButton.textContent = String(page);
         pageButton.setAttribute('aria-label', `Página ${page}`);
-        if (page === currentPhotoPage) pageButton.setAttribute('aria-current', 'page');
-        pageButton.addEventListener('click', () => changePhotoPage(page));
+        if (page === currentPage) pageButton.setAttribute('aria-current', 'page');
+        pageButton.addEventListener('click', () => goToPage(page));
         pagination.appendChild(pageButton);
     }
 
     const pageStatus = document.createElement('span');
     pageStatus.className = 'photo-page-status';
     pageStatus.setAttribute('aria-live', 'polite');
-    pageStatus.textContent = `Página ${currentPhotoPage} de ${pageCount}`;
+    pageStatus.textContent = `Página ${currentPage} de ${pageCount}`;
     pagination.appendChild(pageStatus);
 
     const nextButton = document.createElement('button');
@@ -1133,16 +1385,9 @@ function renderPhotoPage() {
     nextButton.className = 'photo-page-button';
     nextButton.textContent = 'Siguiente';
     nextButton.setAttribute('aria-label', 'Página siguiente');
-    nextButton.disabled = currentPhotoPage === pageCount;
-    nextButton.addEventListener('click', () => changePhotoPage(currentPhotoPage + 1));
+    nextButton.disabled = currentPage === pageCount;
+    nextButton.addEventListener('click', () => goToPage(currentPage + 1));
     pagination.appendChild(nextButton);
-}
-
-function changePhotoPage(page) {
-    currentPhotoPage = page;
-    renderPhotoPage();
-    const activePageButton = document.querySelector(`[data-photo-page="${currentPhotoPage}"]`);
-    if (activePageButton) activePageButton.focus();
 }
 
 function openPhotoLightbox(src) {
