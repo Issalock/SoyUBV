@@ -497,10 +497,6 @@
                 <div id="materials-trabajo-campo" class="materials-section">
                     <div class="materials-grid photo-gallery-grid" id="trabajoCampoGrid"></div>
                     <nav class="photo-pagination" id="trabajoCampoPagination" aria-label="Paginación de Trabajo de Campo" hidden></nav>
-                    <div class="gallery-videos">
-                        <h3>Videos de Trabajo de Campo</h3>
-                        <div class="materials-grid gallery-video-grid" id="trabajoCampoVideosGrid"></div>
-                    </div>
                 </div>
 
                 <div id="materials-encuentro-vecinal" class="materials-section">
@@ -987,8 +983,7 @@ const ENCOUNTER_PHOTOS = [
     'WhatsApp Image 2026-04-18 at 16.46.25.jpeg'
 ].map(name => ({ name, src: mediaPath('encuentro vecinal', name) }));
 
-const FIELDWORK_MEDIA = [
-    ...mediaFiles('trabajo de Campo', [
+const FIELDWORK_PHOTOS = mediaFiles('trabajo de Campo', [
         '20260411_150630.jpg',
         'Gemini_Generated_Image_4p36484p36484p36.jpg',
         'IMG-20261101-WA0098.jpg',
@@ -1026,20 +1021,7 @@ const FIELDWORK_MEDIA = [
         'WhatsApp Image 2026-05-30 at 11.10.26.jpeg',
         'WhatsApp Image 2026-05-30 at 11.20.41.jpeg',
         'WhatsApp Image 2026-05-30 at 11.20.42.jpeg'
-    ]),
-    {
-        name: '20260411_124704.mp4',
-        type: 'video',
-        src: mediaPath('trabajo de Campo', '20260411_124704.mp4')
-    },
-    {
-        name: 'WhatsApp Video 2026-04-18 at 17.18.06.mp4',
-        type: 'video',
-        src: relativePath('fotos demografia', 'Multimedia para la WEB', 'Trabajo de Campo', 'WhatsApp Video 2026-04-18 at 17.18.06.mp4')
-    }
-];
-const FIELDWORK_PHOTOS = FIELDWORK_MEDIA.filter(media => media.type !== 'video');
-const FIELDWORK_VIDEOS = FIELDWORK_MEDIA.filter(media => media.type === 'video');
+    ]);
 
 const galleryItems = [
     {
@@ -1124,7 +1106,7 @@ function mediaFiles(folder, names) {
 
 const PHOTO_GALLERY_FILES = [
     ...mediaFiles('territorio', [
-        'Mapa Demografia.jpeg',
+        'geolocalizacion.jpeg',
         '1776176786810.png',
         '1776178344635.png',
         '20260411_143237.jpg',
@@ -1231,19 +1213,12 @@ function loadMediaGallery(category) {
     const grid = document.getElementById(gallery.gridId);
     if (!grid) return;
 
-    if (category === 'trabajo-campo') loadVideoGallery('trabajoCampoVideosGrid', FIELDWORK_VIDEOS);
     if (!gallery.cards) {
         gallery.cards = gallery.items.map(media => (
             media.type === 'video' ? addVideoCard(media) : addPhotoCard(media)
         ));
     }
     renderMediaGallery(gallery);
-}
-
-function loadVideoGallery(gridId, videos) {
-    const grid = document.getElementById(gridId);
-    if (!grid || grid.childElementCount) return;
-    grid.replaceChildren(...videos.map(addVideoCard));
 }
 
 function renderMediaGallery(gallery) {
